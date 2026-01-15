@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>css</title>
+    <script src="jquery-3.7.1.min.js"></script>
+    <style>
+        div {
+            width: 400px;
+            background-color: aqua;
+            padding: 20px;
+        }
+    </style>
+    <!-- /////////////////////////////////////////////////////// -->
+    <script>
+        $(document).ready(function () {
+            $("#btn1").click(function () {
+                //$("input").css("background","lightblue");
+                $("input[type='text']").css("background", "lightblue");
+                $("#gg").val("Ahmed");
+                let x = $("#nn").val();
+                $("#lbl1").text("Hello " + x);
+
+
+            });
+            $("#btn2").click(function () {
+
+                $("input").css({ "background": "gold", "border": "2px solid blue", "color": "red", "border-radius": "5px" });
+
+            });
+
+            $("#ss").dblclick(function () {
+                $(this).val("Good");
+            });
+
+            $("#btn1").mouseenter(function () {
+                $(this).css("background", "red");
+
+            });
+
+            $("#btn1").mouseleave(function () {
+                $(this).css("background", "white");
+
+            });
+
+            $("#btn3").mousedown(function () {
+                $(this).text("down");
+
+            });
+
+            $("#btn3").mouseup(function () {
+                $(this).text("up");
+
+            });
+
+            $("p").on({
+                mouseenter: function () {
+                    $(this).css("color", "red");
+                },
+                mouseleave: function () {
+                    $(this).css("color", "black");
+                }
+
+            });
+
+            //    $("#btn4").click(function(){
+            //     $("p").off("mouseleave");
+
+            // });
+
+            $("#btn4").click(function () {
+                $("p").off();
+
+            });
+
+            $("#nn").keypress(function (e) {
+                $("#lbl1").text(e.which);
+                if (e.which == 65) {
+                    e.preventDefault();
+                }
+            });
+
+            $("#gg").select(function () {
+                $("#lbl2").text(window.getSelection());
+            });
+
+            //        $("#btn5").click(function(){
+            //     $("#frm").hide(2000);
+
+            // });
+
+            $("#btn5").click(function () {
+                $("#frm").hide(2000, function () {
+                    $("#lbl2").text("hide");
+                });
+
+            });
+
+            $("#btn6").click(function () {
+                $("#frm").show(2000);
+
+            });
+
+            $("#btn7").click(function () {
+
+                $("#frm").toggle();
+            });
+/*
+            $("#btn8").click(function () {
+                //$("input").css("background","lightblue");
+                //$("input[type='text']").css("background", "lightblue");
+
+                let x = int($("#nn").val());
+                let y = int($("#gg").val());
+                //$("#ss").val(500);
+                $("#ss").val(int(x + y));
+                //$("#lbl1").text("Hello " + x);
+
+
+            });
+
+
+
+*/
+
+
+
+
+
+
+
+
+        });
+
+    </script>
+</head>
+
+<body>
+
+    <input id="nn" type="text" placeholder="name" />
+    <input id="gg" type="text" placeholder="address" />
+    <input id="ss" type="text" placeholder="salary" />
+    <input type="button" value="input Button" />
+
+    <br>
+    <hr>
+
+    <button id="btn1">Button1</button>
+    <button id="btn2"> Button2</button>
+    <button id="btn3"> Button3</button>
+    <button id="btn4">Off</button>
+    <button id="btn5"> Hide</button>
+    <button id="btn6"> Show</button>
+    <button id="btn7"> Toggle</button>
+    <button id="btn8"> button8</button>
+    <hr>
+    <h1>Hello1</h1>
+    <h1>Hello2</h1>
+    <p id="lbl1">p1</p>
+    <p id="lbl2">p2</p>
+
+    <div id="frm">
+        <label>hh</label><br>
+        <label>hh</label><br>
+        <label>hh</label><br>
+        <label>hh</label><br>
+    </div>
+
+
+
+</body>
+
+
+</html>
